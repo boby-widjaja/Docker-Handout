@@ -1,0 +1,477 @@
+Ketika ingin mengetik bash command, lihatlah kalau di depan input commandnya terdapat sebuah syntax seperti:
+bobywidjaja@LAPTOP-PGM7PMEH:~/Container/Parent$
+username@hotsName:workingDirectory(userType)
+
+Dimana:
+bobywidjaja --> username (user yang saat ini sedang menjalankan terminalnya)
+
+@ --> separator
+
+LAPTOP-PGM7PMEH --> host name (perangkat komputer yang sedang menjalankan sistem operasinya, 
+    untuk nanti bisa diindentifikasikan dalam satu jaringan yang lebih besar)
+
+: --> separator
+
+~/Container/Parent --> working directory (directory saat ini kita berada)
+
+$ --> user type. User Type bisa ada 2 kemungkinan:
+    $ : artinya user biasa
+    # : artinya user root
+
+
+================= User Authentication ========================
+
+Untuk mendapatkan return text username yang saat ini lagi log in:
+whoami
+
+Tambah user baru dengan command:
+sudo useradd [username]
+sudo useradd johndoe
+
+Tambah user sekaligus membuatkan home directory:
+sudo useradd -m [username]
+sudo useradd -m sandy
+
+Pada sebagian distro, tanpa menggunakan option -m pun secara default user sudah dibuatkan home directory.
+Itu bisa diketahui dengan menggunakan command:
+grep '^CREATE_HOME' /etc/login.defs
+(Kalau hasilnya yes, berarti memang secara default sudah dibuatkan)
+
+Berikan atau ubah password:
+sudo passwd [username]
+sudo passwd johndoe
+(Note: user yang baru dibuat belum ada password, jadi setelah user ditambahkan tolong buat dulu passwordnya)
+
+Bagaimana cara check apakah user punya password atau tidak?
+Gunakan command password status:
+passwd -S bobywidjaja
+bobywidjaja P 2026-09-06 0 99999 7 -1
+
+Huruf setelah username menunjukkan status password:
+| Status | Arti                                 |
+| ------ | ------------------------------------ |
+| `P`    | **Password sudah ada** dan aktif     |
+| `L`    | Password **locked**                  |
+| `NP`   | **No Password** — tidak ada password |
+
+Command change age : digunakan untuk mengatur dan melihat password aging, yaitu aturan mengenai masa berlaku password 
+dan status kedaluwarsa akun/password user di Linux.
+Command ditulis dengan:
+chage [options] [username]
+
+perintah chage untuk merubah setting password
+-l : list, detail list informasi password age.
+-d : last day password diganti
+-m : tidak bisa ubah password sampai minimum hari
+-M : maximum umur password
+-W : jumlah hari sebelum expire diberikan warning
+-I : jumlah hari inactive sejak password expire dan account disabled
+-E : menentukan expire lewat tanggal
+
+sudo chage -l bobywidjaja
+
+hasilnya:
+Last password change                                    : Sep 06, 2026
+Password expires                                        : Jun 21, 2300
+Password inactive                                       : never
+Account expires                                         : never
+Minimum number of days between password change          : 0
+Maximum number of days between password change          : 99999
+Number of days of warning before password expires       : 7
+
+Untuk modifikasi contohnya:
+chage -m 5 -M 90 -W 10 -I 3 bobywidjaja
+
+Untuk pindah ke username lain, gunakan:
+su [username]
+su bobywidjaja
+
+Untuk pindah ke root (super user):
+su -
+
+atau pindah ke root dengan:
+su
+su root
+
+Perbedaannya adalah:
+su - tidak mempertahankan environment dan working directory saat ini.
+su mempertahakan environment dan working directory saat ini. (Tidak jalan dengan semestinya di WSL, karena konfigurasi tidak tercipta di etc/bashrc)
+
+Check list of user dengan menggunakan trick command:
+cut -d: -f1 /etc/passwd
+
+Untuk menghapus user:
+userdel [username]
+userdel sandy
+
+Untuk menghapus user beserta home directorynya:
+userdel -r [username]
+userdel -r sandy
+
+Linux memiliki directory-directory utama yang ada di root untuk mengatur segala hal. Bisa dilihat secara singkat pada list di bawah ini.
+(Note: Perbedaan WSL dengan linux aslinya salah satunya adalah, tidak adanya banyak hal di root directory, seperti ini:)
+/boot : digunakan untuk booting os
+/dev : system devices, hardware2 yang nempel pc
+/etc : configuration files
+/bin -> /usr/bin : everyday user commands
+/sbin -> /usr/sbin : System/file system commands
+/opt : optional add-on apps, bukan bagian dari os
+/proc : running process (only access in memory)
+/lib -> usr/lib : C programming library files needed by commands and apps 
+/tmp : Directory for temporary files
+/home : Directory for user
+/var : System logs
+/run : System daemons yang dijalankan sangat awal untuk menyimpan temporary runtime files seperti PID Files
+/mnt : to mount external filesystem (NFS)
+/media : untuk mountaing CD drive
+
+Sedangkan record authentication pada Linux disimpan dalam path ini:
+/etc/passwd: menyimpan informasi dasar user
+/etc/group: menyimpan informasi group
+/etc/shadow: ini yang paling sensitif menyimpan informasi authentication/password user
+/etc/login.defs: Melihat auth configuration
+/etc/sudoers: konfigurasi sudo
+
+
+=================================================================================================================
+
+Setiap file atau directory memiliki owner, group dan permission yang bisa diakses oleh user.
+Permission tersebut bisa diakses dengan cara (long format option):
+ls -l
+
+Untuk menambahkan formating yang lebih mudah dibaca manusia:
+ls -lh
+
+Untuk melakukan sorting dari yang paling recent:
+ls -t 
+ls -lt
+
+lalu kita bisa kombinasikan semuanya:
+(long, top recent, human formatting, all hidden)
+ls -ltha
+
+Untuk melakukan reverse dari sorting:
+ls -ltr
+
+Kalau tertarik untuk lihat dari satu file saja bisa menulis nama file di akhir command:
+ls -l [nama file]
+ls -l file.txt
+
+Hasilnya:
+-rw-r--r-- 1 boby docker 5242880 Sep  6 19:30 MyStore.bak
+            ^^^^ ^^^^^^
+            user  group
+Jadi:
+-rw-r--r-- → permission
+Owner/user → boby
+Group owner → docker
+
+Ketika kita melihat long format, ada beberapa column di sini.
+1. Permission dan file type
+2. Jumlah hard link
+3. Owner
+4. Group
+5. Size
+6. Updated Date 
+7. File dan Directory name 
+
+=========================== Owner and Group ===========================
+
+Seperti yang pernah ditunjukan sebelumnya, setiap file memiliki group dan owner.
+Owner adalah user yang memiliki file tersebut / tuan rumah dari file tersebut.
+Selain itu file juga memiliki otoritas group, atau group yang menjadi tuan rumah dari file tersebut.
+
+-rw-r--r-- 1 boby docker 5242880 Sep  6 19:30 MyStore.bak
+            ^^^^ ^^^^^^
+            user  group
+
+Setiap user juga memiliki 1 atau lebih group, kita bisa check dengan melihat detail identitas user.
+Melihat identitas user:
+id [username]
+id bobywidjaja
+hasilnya:
+uid=1000(bobywidjaja) gid=1000(bobywidjaja) groups=1000(bobywidjaja),10(wheel),994(docker)
+UID → User ID
+GID → Group ID dari primary group
+Groups → semua group yang diikuti user tersebut
+
+Untuk melihat list group yang ada:
+cat /etc/group
+
+Change owner of a file: (biasanya hanya root yang diberikan permission, bisa pakai sudo)
+sudo chown [user] [file]
+sudo chown johndoe file.txt
+sudo chown root file.txt
+
+Untuk membuat group:
+sudo groupadd [groupname]
+sudo groupadd developer
+
+Untuk menambah group dengan group id yang kita inginkan
+sudo groupadd -g [group id] [group name]
+sudo groupadd -g 1005 programmer
+(kalau Id tersebut sudah exist, maka proses ini akan gagal)
+
+Change group sebuah file:
+sudo chgrp [groupname] [filename]
+sudo chgrp developer file.txt
+
+Cara melihat semua groups dari seorang user adalah:
+groups [username]
+groups bobywidjaja
+
+Melihat all users yang di dalam sebuah group:
+getent group [groupname]
+getent group developer
+
+Merubah nama sebuah group:
+sudo groupmod -n nama_baru nama_lama
+
+Menghapus sebuah group:
+groupdel [groupname]
+groupdel developers
+
+Mengapa ada group dengan nama usernya? Itu disebut juga UPG (User Private Group): group yang dibuat khusus untuk satu user, 
+biasanya dengan nama yang sama dengan user tersebut.
+
+Mengapa ada UPG? Karena kalau semua new user default group-nya "general-user", maka file yang dibuat oleh user ini
+akan accidentally secara default permissionnya juga dikasih ke user lain.
+
+ID user (UID) dan ID group (GID) tidak wajib sama. Pada User Private Group (UPG), biasanya keduanya dibuat dengan angka yang sama, 
+tetapi itu adalah konvensi/default, bukan aturan Linux.
+
+Set (add or edit) primary group:
+usermod [username] -g [groupname]
+usermod spiderman -g superheroes
+
+Set (add or edit) secondary group:
+usermod [username] -G [groupname]
+usermod spiderman -G superheroes
+atau
+usermod -G [groupname] [username]
+usermod -G superheroes spiderman
+
+awalnya --> spiderman: spiderman developers
+usermod -G superheroes spiderman
+hasilnya --> spiderman: spiderman superheroes
+
+nambahkan user ke group dengan option append:
+sudo usermod -aG [groupname] [username]
+sudo usermod -aG developer bobywidjaja
+(Bisa sekaligus juga dengan syntax ,)
+sudo usermod -aG programmer,rakyat,wheel bobywidjaja
+
+awalnya --> bobywidjaja: bobywidjaja docker
+sudo usermod -aG developer bobywidjaja
+akhirnya --> bobywidjaja: bobywidjaja docker developer
+
+Contoh comand yang lebih complete dimana akan menambahkan user sekaligus set groupnya:
+useradd -g superheroes -s /bin/bash -c "This is iron man." -m -d /home/ironman ironman
+
+Hasil dari command di atas adalah:
+-) useradd ... ironman: menambah user baru dengan nama ironman
+-) -g superheroes : primary group dari ironman adalah superheroes
+-) -s /bin/bash : digunakan untuk menentukan login shell user. Kalau Iron Man login, shell yang digunakan adalah Bash.
+-) -c "This is iron man." : menambahkan comment
+-) -m : memastikan ironman membuat home directory
+-) -d /home/ironman : meng-custom lokasi dari home directory si ironman
+
+
+=========================== Permission ================================
+
+Tolong check bagian permission dan file type, misalnya:
+drwxrwxrwx
+ini akan dipecah menjadi d - rwx - rwx - rwx
+
+Huruf d menandakan itu directory, dan - adalah file.
+directory : drwxrwxrwx
+file : -rwxrwxrwx
+
+Di sini ada 3 macam permission:
+r : readd
+w : write
+x : execute
+
+Permission ditulis dalam 3 column, jadi rwx ada untuk 3 column.
+-rwxrwxrwx
+-, rwx(u), rwx(g), rwx(o)
+
+Dimana u, g dan o adalah permission untuk 3 role:
+u: user
+g: group
+o: other
+
+Saat ada sign seperti ini:
+drwxr-xr-x : d | rwx | r-x | r-x
+
+itu artinya ini adalah sebuah directory dimana:
+user dibolehkan untuk membaca, merubah dan mengeksekusi,
+group dibolehkan hanyak untuk membaca dan mengeksekusi,
+begitu juga dengan other user hanya bisa membaca dan mengeksekusi.
+
+-rw-------
+artinya adalah sebuah file yang hanya bisa dibaca dan diedit oleh user.
+
+Untuk merubah permission, kita bisa menggunakan command (change mode):
+chmod
+
+Dalam command chmod ada beberapa sign yang harus kita pahami:
+a: all
+u: user
+g: group
+o: other
+-: hapus permission
++: beri permission
+
+Jadi:
+chmod g-w new-name.txt : artinya hapus kemampuan write dari group pada file ini.
+chmod a-r new-name.txt : artinya hapus kemampuan read dari semua role.
+chmod a+r new-name.txt : artinya menambahkan kemampuan read untuk semua role.
+chmod u+rwx new-name.txt : artinya menambahkan read, write and execution untuk user.
+chmod a-rwx new-name.txt : artinya mengurangi read, write and execution untuk semua role.
+chmod ug-rw new-name.txt : artinya mengurangi read dan write untuk role user dan group.
+
+Untuk directory atau folder, masuk ke dalamnya termasuk ke dalam execute (x)
+
+Apabila menjalankan satu command mengharuskan super user atau root yang melakukannya, 
+bisa menambahkan command sudo (super user do).
+
+Misalnya:
+sudo chmod ug-rw new-name.txt
+
+Sebagai user biasa lainnya:
+sudo -u johndoe [command]
+
+sticky: melindungi file dari ke-delete secara tidak sengaja.
+sticky bit : huruf t dibelakang permission
+-rwx rwx rwt
+
+cara pasang sticky bit ke sebuah directory
+chmod +t directoryparentname
+(sticky bit akan menghentikan accidental delete pada anak-anaknya)
+
+--------- ACL -----------
+
+Secara alternatif, kita juga bisa menggunakan ACL (Access Control List).
+ACL (Access Control List) adalah mekanisme permission yang lebih fleksibel daripada permission standar rwx pada file/directory.
+Dimana ketimbang kita hanya melihat permission dari sisi: user, group dan others, kita juga bisa melihatnya dari dimensi individu setiap user dan group.
+
+getfacl: digunakan untuk melihat ACL.
+
+command: 
+getfacl [filename]
+getfacl file.txt
+
+hasilnya:
+# file: file.txt
+# owner: johndoe
+# group: sandy
+user::rw-
+group::r--
+other::r--
+
+setfacl: digunakan untuk membuat atau mengubah ACL. (-m option modify)
+
+command:
+setfacl -m [options] [filename]
+setfacl -m u:bobywidjaja:rwx file-name.txt
+
+hasilnya:
+# file: file.txt
+# owner: johndoe
+# group: sandy
+user::rw-
+user:bobywidjaja:rwx
+group::r--
+mask::r--
+other::r--
+
+untuk menghapus gunakan option -x
+
+command:
+setfacl -x [options] [filename]
+setfacl -x u:bobywidjaja file.txt
+
+mask: membatasi permission maksimum untuk named user, named group, dan group class.
+
+Misalnya:
+user::rw-
+user:bobywidjaja:rw-
+group::r--
+mask::r--
+other::---
+
+Biar bobywidjaja terlihat bisa rw, sebenarnya dia terfilter mask yang hanya r, sehingga dia hanya r.
+
+Kalau:
+user::rw-
+user:bobywidjaja:rw-
+group::r--
+mask::rwx
+other::---
+
+bobywidjaja dapat rw-, technically ini jadi gak masking.
+
+
+======================================== SUDOER ============================================
+
+Kita tentunya sering menggunakan command sudo atau super user do, dimana command yang
+mempersilahkan seorang user melakukan hak super admin. Kenapa harus pakai command sudo?
+Kenapa tidak langsung login sebagai root atau langsung membuat user tersebut jadi super admin saja?
+Karena "menjadi root" dan "melakukan satu operasi sebagai root" adalah dua hal yang sangat berbeda 
+dari sudut pandang keamanan.
+
+Audit terhadap action siapa yang melakukan dan melakukan tindakan apa adalah hal yang berbeda.
+Dan privilege apa yang digunakan untuk melakukan ini juga awareness tersendiri.
+(Note: Dalam kondisi professional, login sebagai root sangat tidak disarankan dalam protocol security,
+kecuali memang haknya atau ketika digunakan untuk belajar praktek.)
+
+Di sini kita belajar cara melakukan konfigurasi para users terhadap hak menggunakan command sudo.
+Kita akan menggunakan visudo.
+visudo adalah command untuk mengedit konfigurasi sudo dengan aman (sudoers editor).
+contoh:
+sudo visudo
+
+Command visudo sendiri intinya cuma membuka file di dalam: /etc/sudoers
+Lalu kita bisa membaca dan meng-editnya.
+Lalu kenapa tidak edit saja langsung dengan text editor?
+Secara teknis bisa saja, tapi tidak disarankan.
+Alasannya, sudoers adalah file yang sangat sensitif terhadap kesalahan syntax.
+visudo akan melakukan syntax checking sebelum perubahan diterapkan.
+Ini penting karena kalau /etc/sudoers rusak, kamu bisa kehilangan kemampuan menggunakan sudo.
+
+Apa yang di expect isi dari sudoers file?
+Isinya akan ada:
+-) siapa saja user yang boleh melakukan sudo
+-) group apa saja yang boleh melakukan sudo
+-) command apa saja yang memerlukan sudo
+
+Untuk melihat pengaturan user siapa dan group apa saja yang boleh melakukan sudo, 
+cari comment yang bertuliskan:
+## Allow root to run any commands anywhere 
+## Allows people in group wheel to run all commands
+
+Contoh:
+
+## Allow root to run any commands anywhere 
+root    ALL=(ALL)       ALL
+bobywidjaja     ALL=(ALL)       ALL
+
+## Allows people in group wheel to run all commands
+%wheel  ALL=(ALL)       ALL
+
+Jika dipecah:
+root    ALL=(ALL:ALL) ALL
+│       │     │       │
+│       │     │       └── command apa yang boleh dijalankan (WHAT)
+│       │     └────────── sebagai user:group siapa yang boleh ditargetkan (AS WHOM)
+│       └──────────────── dari host mana (WHERE)
+└──────────────────────── siapa user yang diberi privilege (WHO)
+
+wheel adalah group khusus di Linux/Unix yang biasanya digunakan untuk menentukan siapa yang 
+boleh mendapatkan akses administratif menggunakan sudo atau su. Sehingga tidak perlu langsung
+men-daftar jadi user yang bisa sudo, melainkan silahkan joinkan saja user ini ke wheel, maka dia dapat aksesnya.
+(Note: wheel berasal dari kata "Big Wheel", orang yang punya kekuasaan tinggi)
+
+Cara praktis check siapa saja yang menjadi bagian dari wheel kecuali super user:
+grep wheel /etc/group

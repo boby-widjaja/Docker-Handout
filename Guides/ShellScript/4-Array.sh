@@ -17,7 +17,6 @@ echo "${COUNTRY[jp]}"
 
 #Kita bisa menggunakan deklarasi print untuk melihat seluruh isi dari array
 declare -p COUNTRY
-echo "$COUNTRY"
 
 #Kita juga membuat indexed array berdasarkan file dengan menggunakan mapfile
 #Secara default separatornya adalah new line dari isi text

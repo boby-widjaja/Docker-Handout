@@ -19,7 +19,7 @@ Ambil semua terkecuali Seinfeld
 grep -v Seinfeld characters.txt
 grep -vin seinfeld characters.txt
 
-Masalah menggunakan search egrep biasa adalah grep apple fruits.txt akan menarik data pineapple juga,
+Masalah menggunakan search grep biasa adalah grep apple fruits.txt akan menarik data pineapple juga,
 untuk exclusive pencariannya dalam satu kata bisa menggunakan option word:
 grep -w apple fruits.txt
 
@@ -34,9 +34,6 @@ grep -l "Bandung" *.txt
 
 Sesuai namanya Regular Expression bisa dipakai di sini untuk pencarian lewat pattern:
 
-Cari semua yang diawali ca
-grep -E "^ca" file.txt
-
 Cari semua yang diakhiri "g"
 grep "g$"
 
@@ -50,9 +47,9 @@ dan lain sebagainya...
 
 Kita bisa menggunakan syntax regex modern dengan menggunakan option Expression.
 
+Cari semua yang diawali Ne
+grep -E "^Ne" states.txt
+
 Contohnya di bawah adalah operation or
 grep -Ei "Seinfeld|Kramer" characters.txt
 grep -Ein "Seinfeld|Kramer" characters.txt
-
-Cari semua yang diawali ca
-grep -E "^ca" file.txt

@@ -269,7 +269,6 @@ tentu saja tidak semua saya tampilkan dan jelaskan.
 | SIGSEGV     |        11 | Sering kita temui karena bug dan crash suatu program karena Access Invalid Memory.
 | SIGQUIT     |         3 | Mirip seperti SIGSEGV tapi dilakukan dengan sengaja dengan Ctrl+\
 
-
 Untuk melihat list signal yang ada, kita bisa menggunakan command:
 kill -l
 

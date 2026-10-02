@@ -64,8 +64,10 @@ mana yang merupakan bagian dari services ini dan kita akan jalankan.
 Kita cukup menggunakan command ini, dan docker compose akan mengenali container mana saja yang menjadi bagian darinya.
 docker compose start
 
-Untuk melihat seluruh project compose, kita bisa gunakan 
+Untuk melihat seluruh project compose, kita bisa gunakan: 
 docker compose ls
+
+Untuk melihat seluruh container di dalam project compose saat ini, kita bisa gunakan:
 docker compose ps
 
 Kalau kita melihat lewat docker container ls, kita akan mendapatkan mereka terindikasi 1 group project lewat
@@ -132,3 +134,4 @@ docker compose down
 docker compose down -v (hapus volume sekalian, bila di dalam compose ada pembuatan volume)
 docker compose down --rmi local (ikut hapus imagenya juga)
 docker compose down --rmi all (ikut hapus image dan networknya juga)
+docker compose down --rmi all -v (hapus everything)

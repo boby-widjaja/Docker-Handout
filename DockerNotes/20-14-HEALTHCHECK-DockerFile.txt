@@ -27,10 +27,8 @@ Untuk mencoba existing file, bisa dengan menjalankan command berikut di Guides/H
 docker build --tag file-checker:1.0 -f Dockerfile.existing .
 docker run -it --name file_tester file-checker:1.0 bash
 
-Note: kita bisa menggunakan option -e juga untuk test command:
+Note: option -f digunakan untuk check existing file
 test -f /alive.txt (check apakah ada file ini?)
-atau
-test -e /alive.txt (bisa digunakan untuk check existin directory juga)
 
 Selagi container berjalan, cobalah membuka terminal lain dan check status dari containernya:
 docker container ls

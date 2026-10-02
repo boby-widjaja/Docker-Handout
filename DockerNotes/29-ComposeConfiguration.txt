@@ -112,7 +112,7 @@ services:
 
 services:
   website:
-    image: static-we:1.0
+    image: static-web:1.0
     build:
       context: .
       dockerfile: Dockerfile.development
@@ -248,6 +248,12 @@ basilisk_db:
     - type: bind 
       source: C:/Binder 
       target: /var/opt/mssql/data
+
+Apabila volume sudah dibuat sebelumnya dan berasal dari external, kita bisa menggunakan konfigurasi berikut ini:
+
+volumes:
+  mysql_volume:
+    external: true
 
 
 -------------------------------------------------------------------------------------------------------------------------
@@ -398,7 +404,7 @@ networks:
     name: basilisk_net
 
 Tapi sebenarnya untuk container yang tidak di set ke dalam defined network di konfigurasi, akan tetap secara otomatis
-diberikan dan dibuatkan default network oleh docker compose, sehingga sbnernya hasilnya akan seperti ini:
+diberikan dan dibuatkan default network oleh docker compose, sehingga sebenarnya hasilnya akan seperti ini:
 
 services:
   basilisk_db:
@@ -444,7 +450,7 @@ services:
     image: my-frontend:1.0
     network_mode: "service:backend"
 
-Dalam hal ini frontend akan total ikut network namespace milik backend.
+Dalam hal ini frontend akan total ikut network namespace milik b ackend.
 Sama halnya dengan tipe pengaturan host dimana container total nebeng network source milik host, kalau yang ini
 ikut pengaturan container tetangganya. Ini hanya digunakan untuk keperluan tertentu dan design network pattern tertentu.
 

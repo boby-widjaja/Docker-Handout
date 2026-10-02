@@ -1,6 +1,6 @@
 services:
   website:
-    image: static-we:1.0
+    image: static-web:1.0
     build:
       context: .
       dockerfile: Dockerfile.development

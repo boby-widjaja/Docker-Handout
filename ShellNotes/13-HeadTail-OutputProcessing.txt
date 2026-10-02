@@ -33,4 +33,3 @@ Itu sebabnya setelah kita follow, kita harus exit dari progress.
 Versi lebih smart dan hebatnya adalah dengan menggunakan versi -F (kapitalnya)
 Pada versi ini, walaupun file dihapus dan dibuat ulang, command tetap bisa follow
 tail -F scarboroughFair.txt
-

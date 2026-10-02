@@ -195,7 +195,7 @@ Overlay digunakan untuk komunikasi antar container tetapi satu container dengan 
 tetapi tetap berada di network yang sama. Driver ini akan digunakan pada docker swarm dan nanti akan dibahas secara spesifik
 di notes tentang swarm.
 
-5. Maclan (Local Devices)
+5. Macvlan (Local Devices)
 Ini adalah driver yang lebih advance, dimana sebuah container akan dianggap seperti sebuah device atau sebuah PC tersendiri.
 Sehingga sama seperti PC, pemberian dynamic IP akan diberikan oleh jaringan di rumah atau kantor tempat container di implementasi.
 Bisa diberikan oleh modem, router atau access point.
@@ -212,7 +212,7 @@ Router: 192.168.1.1
 │   
 └── Docker Container: 192.168.1.40
 
-Sampai-sampai dengan driver Maclan ini, container memiliki MAC address sendiri seperti layaknya sebuah device fisik.
+Sampai-sampai dengan driver Macvlan ini, container memiliki MAC address sendiri seperti layaknya sebuah device fisik.
 
 Biasanya dipakai jika:
 -) aplikasi harus terlihat sebagai perangkat asli di LAN,
