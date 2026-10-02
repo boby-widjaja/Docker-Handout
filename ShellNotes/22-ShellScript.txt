@@ -29,3 +29,49 @@ bash [nama file]
 bash 1-Variable.sh
 
 Silahkan pelajari contoh-contoh shell script pada: Guides/ShellScript
+
+Pada Guides/ShellScript, ada chapter yang mempelajari soal function.
+Ketahuilah bahwa function juga bisa ditulis di dalam shell, tetapi akan hilang ketika shell berakhir.
+
+Misalnya langsung saja ketik:
+greet() { 
+    echo "Hello World" 
+}
+
+Lalu coba memanggilnya:
+greet
+
+Untuk menghapusnya (option -f dari function):
+unset -f greet
+
+Untuk melihat isi dari function
+declare -f greet
+
+=======================================================================
+
+1. pergi ke home directory
+
+2. buat directory .bashrc.d pada home directory:
+mkdir .bashrc.d
+
+3. buat file functions shell di dalam directory .bashrc.d
+touch .bashrc.d/functions.sh
+
+4. gunakan neovim untuk isi functions.sh:
+nvim .bashrc.d/functions.sh
+
+5. Masuk ke dalam insert mode:
+i
+
+6. Isi library.sh dengan:
+
+hello(){
+    echo "Hello World from Lib"
+}
+
+callName(){
+    echo "Calling $1"
+}
+
+7. Tutup shell, lalu buka lagi dan coba panggil function langsung.
+
