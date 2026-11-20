@@ -450,7 +450,7 @@ services:
     image: my-frontend:1.0
     network_mode: "service:backend"
 
-Dalam hal ini frontend akan total ikut network namespace milik b ackend.
+Dalam hal ini frontend akan total ikut network namespace milik backend.
 Sama halnya dengan tipe pengaturan host dimana container total nebeng network source milik host, kalau yang ini
 ikut pengaturan container tetangganya. Ini hanya digunakan untuk keperluan tertentu dan design network pattern tertentu.
 

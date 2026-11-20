@@ -26,13 +26,13 @@ Dari kebutuhan itu Docker Swarm Mode memberikan beberapa feature-feature yang bi
 feature-featurenya kurang lebih:
 
 1. Scheduling: scheduling bukan feature untuk penjadwalan, in fact sebenarnya istilah scheduling ini sama sekali
-tidak ada hubungannya dengan waktu. Scheduling di sini artinya task dan container ini akan dijalankan dimana.
+tidak ada hubungannya dengan waktu. Scheduling di sini artinya task dan container ini akan dijalankan di pc host mana.
 
 2. Replica: ini adalah satu feature paling menarik, jadi kita bisa menduplikat container menjadi beberapa kembaran
 yang bisa berguna sebagai ban cadangan, sehingga sebuah container bisa High Availability, karena bila ada 1 container yang bermasalah, 
 container lain bisa menggantikannya, sehingga down time bisa dicegah.
 
-3. Self-healing: In clase bila salah satu replica container ada yang down, docker swarm mampu membuatkan lagi container yang
+3. Self-healing: In case bila salah satu replica container ada yang down, docker swarm mampu membuatkan lagi container yang
 down, agar jumlah replica kembali ke jumlah awal sesuai yang diharapkan.
 
 4. Load balancing: banyak replica container yang tersebar di beberapa host bisa saling back up performance satu sama lain,
@@ -227,7 +227,7 @@ docker node ls
 Untuk melihat existing join token dari manager node, dimana token tersebut digunakan untuk bergabung sebagai worker:
 docker swarm join-token worker
 
-Untuk melihat existing join token dari manager node, dimana to;ken tersebut digunakan untuk bergabung sebagai manager:
+Untuk melihat existing join token dari manager node, dimana token tersebut digunakan untuk bergabung sebagai manager:
 docker swarm join-token manager
 
 Note, token yang dihasilkan akan berbeda antara join-token manager dan worker, contoh:
@@ -244,6 +244,13 @@ docker swarm join --token SWMTKN-1-0kpmyi*** 192.168.65.3:2377
 Untuk bisa menginvite node lain dengan meng-addvertise ip address manager pertama, kita bisa menggunakan
 option --advertise-addr, dan ini jauh lebih best practice ketimbang langsung swarm init, jadi selalu biasakan advertise address:
 docker swarm init --advertise-addr 192.168.1.10
+
+Kegunaan advertise address adalah kalau host memiliki lebih dari satu network interface,
+sehingga node bisa memilih ip address dari network interface mana yang akan digunakan untuk komunikasi di dalam swarm cluster.
+Misalnya:
+Ethernet: 192.168.1.10
+Wi-Fi: 192.168.1.15
+VPN: 10.8.0.2
 
 Untuk tujuan security, kita juga mengenal option listener address.
 Listener address cakupannya harus lebih luas atau sama dengan advertise address.
@@ -422,7 +429,7 @@ karena kalau jumlah quorum bisa secara otomatis ini bahaya sekali kalau misalnya
 ada kendala sekelompok manager tidak bisa berkomunikasi dengan kelompok manager yang lain.
 Misalnya seperti di perusahaan, ada 5 board member, diantaranya ada 1 CEO yang menghilang.
 4 board member sisanya panik karena perusahaannya jalan tanpa CEO. Seharusnya CEO selanjutnya bisa disahkan kalau setidaknya
-ada 3 diantar 4 orang itu setuju. Tapi sialnya terjadi partition, dimana board 1 dan 2 berada di indonesia dasn board ke 3 dan 4 berada di
+ada 3 diantar 4 orang itu setuju. Tapi sialnya terjadi partition, dimana board 1 dan 2 berada di indonesia dan board ke 3 dan 4 berada di
 Norwegia dan mereka tidak bisa bicara pisah negara. Board di indonesia akan dengan seenaknya merasa kita bisa memutuskan CEO berikutnya
 hanya dengan 2 suara saja (si 1 dan 2 yang ada di Indonesia), tanpa memperdulikan eksistensi member ke 3 dan ke 4 di Norwegia.
 
@@ -455,6 +462,11 @@ Di sini bisa terlihat kalau nobunaga dan jinsuke memiliki status down.
 Karena nobunaga adalah manager, dia juga mendapatkan manager status berupa Unreachable.
 Untuk semua node yang memiliki status down ini, baru bisa kita remove dengan menggunakan:
 docker node rm [hostname]
+
+Bila swarm cluster broken karena total quorum manager tidak mencukupi untuk memilih leader baru, atau
+semua leader stop, kita bisa recover dengan menggunakan option --force-new-cluster
+docker swarm init --force-new-cluster
+docker swarm init --force-new-cluster --advertise-addr 172.19.0.2
 
 
 ============= Update Nodes =============

@@ -1,0 +1,78 @@
+services:
+  cobel-server:
+    image: docker:29.7.2-dind
+    privileged: true
+    hostname: cobel-server
+    networks:
+      lumon_net:
+        ipv4_address: 172.19.0.2 
+
+  graner-server:
+    image: docker:29.7.2-dind
+    privileged: true
+    hostname: graner-server
+    networks:
+      lumon_net:
+        ipv4_address: 172.19.0.3
+
+  milchick-server:
+    image: docker:29.7.2-dind
+    privileged: true
+    hostname: milchick-server
+    networks:
+      lumon_net:
+        ipv4_address: 172.19.0.4
+
+  mark-server:
+    image: docker:29.7.2-dind
+    privileged: true
+    hostname: mark-server
+    networks:
+      lumon_net:
+        ipv4_address: 172.19.0.5
+
+  dylan-server:
+    image: docker:29.7.2-dind
+    privileged: true
+    hostname: dylan-server
+    networks:
+      lumon_net:
+        ipv4_address: 172.19.0.6
+
+  irving-server:
+    image: docker:29.7.2-dind
+    privileged: true
+    hostname: irving-server
+    networks:
+      lumon_net:
+        ipv4_address: 172.19.0.7
+
+  helly-server:
+    image: docker:29.7.2-dind
+    privileged: true
+    hostname: helly-server
+    networks:
+      lumon_net:
+        ipv4_address: 172.19.0.8
+
+  casey-server:
+    image: docker:29.7.2-dind
+    privileged: true
+    hostname: casey-server
+    networks:
+      lumon_net:
+        ipv4_address: 172.19.0.9
+
+  burt-server:
+    image: docker:29.7.2-dind
+    privileged: true
+    hostname: burt-server
+    networks:
+      lumon_net:
+        ipv4_address: 172.19.0.10 
+
+networks:
+  lumon_net:
+    ipam:
+      config:
+        - subnet: 172.19.0.0/24

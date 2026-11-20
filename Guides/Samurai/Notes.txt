@@ -105,3 +105,6 @@ n8ih4haflpwwqhfl9epaugtpp     musashi     Ready     Active                      
 02pdx44hg2zwmz8zz2it7gtd1 *   nobunaga    Ready     Active         Leader           29.7.2
 zgwmitvtp1wvqp7s5n7182nlo     sato        Ready     Active                          29.7.2
 eegwiibpm59zb1f685jxn4gbc     tokugawa    Ready     Active         Reachable        29.7.2
+
+15. Jika leader stop dibawah quorum, dan swarm cluster mengalami masalah leaderless, bisa restore:
+docker swarm init --force-new-cluster --advertise-addr 172.19.0.2
