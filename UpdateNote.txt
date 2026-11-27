@@ -1,0 +1,8 @@
+Tambahkan pause unpause
+
+Buat versi basilisk stack
+
+docker history my-app:latest
+
+Pengertian Distroless Image, Image tanpa distro?
+gcr.io/distroless/nodejs:22

@@ -1,4 +1,4 @@
-Seperti yang sudah pernah dicontohkan dan dijalaskan pada chapter sebelumnya, replication adalah salah satu
+Seperti yang sudah pernah dicontohkan dan dijelaskan pada chapter sebelumnya, replication adalah salah satu
 feature utama dalam docker swarm.
 
 Replication artinya sebuah service memiliki multiple instance, dimana setiap instance akan menghasilkan

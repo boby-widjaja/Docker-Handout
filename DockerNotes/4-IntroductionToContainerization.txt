@@ -67,6 +67,7 @@ docker image ls
 Untuk menghapus images yang ada di dalam docker engine kita:
 (Sebagai default proteksi, image tidak bisa dihapus begitu saja saat masih ada container yang dibuat dari image ini.)
 docker image rm hello-world:latest
+docker rmi hello-world:1.0
 
 Kita juga bisa melihat detail metadata dari sebuah image (dalam bentuk json) yang biasanya tujuannya untuk sebuah konfigurasi,
 dengan menggunakan command:
@@ -159,3 +160,9 @@ docker container restart mynginx
 
 Untuk lebih jelasnya bisa lihat dulu contoh Images/Cycle of Creation.jpg
 sebelum ke chapter selanjutnya.
+
+docker container pause
+docker pause
+
+docker container unpause
+docker unpause
