@@ -6,3 +6,7 @@ docker history my-app:latest
 
 Pengertian Distroless Image, Image tanpa distro?
 gcr.io/distroless/nodejs:22
+
+volume option -f dangling=true
+
+docker stats
