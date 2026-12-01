@@ -10,3 +10,5 @@ gcr.io/distroless/nodejs:22
 volume option -f dangling=true
 
 docker stats
+
+tambahkan env file ke compose
